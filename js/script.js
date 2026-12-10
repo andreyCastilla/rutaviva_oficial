@@ -37,4 +37,26 @@ for (const button of document.querySelectorAll('[data-trip]')) button.addEventLi
   trip.focus({preventScroll: true});
 });
 
+// 4. Precio según destino, viajeros y noches
+function calculatePrice() {
+  if (!people.validity.valid || !trip.value) return null;
+  if (trip.value === 'tayrona') return {total: Number(people.value) * 85000, detail: `${people.value} viajero(s) × $85.000`};
+  if (!nights.validity.valid) return null;
+  const rooms = Math.ceil(Number(people.value) / 2);
+  return {total: rooms * Number(nights.value) * 120000, detail: `${rooms} habitación(es) × ${nights.value} noche(s) × $120.000`};
+}
+function updatePrice() {
+  const hotel = trip.value === 'santa-marta';
+  $('night-field').hidden = nights.disabled = !hotel;
+  const price = calculatePrice();
+  $('selected-trip').textContent = trip.value ? trip.options[trip.selectedIndex].text : 'Selecciona un viaje';
+  $('total').textContent = price ? money(price.total) : '—';
+  $('price-breakdown').textContent = price ? price.detail : 'Selecciona un viaje y cantidades válidas.';
+  $('booking-status').textContent = '';
+}
+form.addEventListener('input', e => {
+  updatePrice();
+  if (e.target.getAttribute('aria-invalid') === 'true') validateField(e.target);
+  if (nights.disabled) validateField(nights);
+});
 
