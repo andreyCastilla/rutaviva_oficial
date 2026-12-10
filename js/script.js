@@ -60,3 +60,71 @@ form.addEventListener('input', e => {
   if (nights.disabled) validateField(nights);
 });
 
+// 5. Validar y gestionar la agenda local
+const key = 'rutaviva-agenda-v1', list = $('agenda-list');
+let agenda = [];
+try {
+  const stored = JSON.parse(localStorage.getItem(key) || '[]');
+  if (Array.isArray(stored)) agenda = stored.filter(item => item && typeof item.id === 'string' && typeof item.destination === 'string' && typeof item.date === 'string' && Number.isFinite(item.total));
+} catch { $('agenda-status').textContent = 'No se pudo recuperar la agenda.'; }
+function saveAgenda() {
+  try { localStorage.setItem(key, JSON.stringify(agenda)); return true; }
+  catch { $('agenda-status').textContent = 'Agenda temporal: el navegador no permite guardar los cambios.'; return false; }
+}
+function renderAgenda() {
+  list.replaceChildren();
+  $('agenda-empty').hidden = agenda.length > 0;
+  for (const item of agenda) {
+    const row = document.createElement('article');
+    row.className = 'saved-trip';
+    const info = document.createElement('div');
+    const title = document.createElement('strong');
+    const details = document.createElement('p');
+    title.textContent = item.destination;
+    details.textContent = `${item.date} · ${item.people} viajero(s)${item.nights ? ' · ' + item.nights + ' noche(s)' : ''} · ${money(item.total)}`;
+    info.append(title, details);
+    const cancel = document.createElement('button');
+    cancel.type = 'button'; cancel.className = 'cancel-trip'; cancel.textContent = 'Cancelar';
+    cancel.addEventListener('click', () => {
+      agenda = agenda.filter(saved => saved.id !== item.id);
+      if (saveAgenda()) $('agenda-status').textContent = 'Viaje eliminado de tu agenda.';
+      renderAgenda();
+    });
+    row.append(info, cancel); list.append(row);
+  }
+}
+function today() {
+  const now = new Date();
+  return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+function validateField(field) {
+  const messages = {
+    trip: 'Selecciona un destino.',
+    date: 'Elige una fecha válida, desde hoy.',
+    people: 'Indica entre 1 y 20 viajeros.',
+    nights: 'Indica entre 1 y 30 noches.',
+    name: 'Escribe tu nombre (mínimo 2 caracteres).',
+    email: 'Escribe un correo electrónico válido.'
+  };
+  const invalid = !field.disabled && (!field.validity.valid ||
+    (field.id === 'name' && field.value.trim().length < 2));
+  field.setAttribute('aria-invalid', String(invalid));
+  $(field.id + '-error').textContent = invalid ? messages[field.id] : '';
+  return !invalid;
+}
+$('date').min = today();
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  $('date').min = today();
+  let firstError;
+  for (const field of form.querySelectorAll('input, select')) {
+    if (!validateField(field) && !firstError) firstError = field;
+  }
+  const price = calculatePrice();
+  if (firstError || !price) { $('booking-status').textContent = 'Revisa los campos indicados.'; firstError?.focus(); return; }
+  agenda.push({id: Date.now() + '-' + Math.random(), destination: trip.options[trip.selectedIndex].text, date: $('date').value, people: Number(people.value), nights: nights.disabled ? 0 : Number(nights.value), total: price.total});
+  const saved = saveAgenda(); renderAgenda(); form.reset(); updatePrice();
+  $('booking-status').textContent = saved ? '¡Viaje agendado! Consulta Mis viajes.' : 'Viaje añadido a tu agenda temporal.';
+  if (saved) $('agenda-status').textContent = 'Viaje guardado en este navegador.';
+});
+updatePrice(); renderAgenda();
