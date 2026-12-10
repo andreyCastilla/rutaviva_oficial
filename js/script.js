@@ -14,4 +14,17 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
 });
 
+// 2. Filtro del catálogo
+const filters = document.querySelectorAll('[data-filter]');
+const cards = document.querySelectorAll('[data-type]');
+for (const button of filters) button.addEventListener('click', () => {
+  filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  let count = 0;
+  for (const card of cards) {
+    card.hidden = button.dataset.filter !== 'todos' && card.dataset.type !== button.dataset.filter;
+    if (!card.hidden) count++;
+  }
+  $('filter-status').textContent = `${count} viajes visibles.`;
+});
+
 

@@ -33,7 +33,42 @@
      alt="Playa tropical de aguas turquesas y palmeras"
      src="assets/img/playa-caribe.png">
       </section>
-
+      <section class="wrap section" id="destinos">
+        <p class="eyebrow">NUESTROS VIAJES</p>
+        <h2>Encuentra tu destino.</h2>
+        <p class="lead">Dos experiencias para descubrir la belleza del Caribe colombiano.</p>
+        <div aria-label="Filtrar viajes" class="filters" role="group">
+          <button aria-pressed="true" data-filter="todos" type="button">Todos</button>
+          <button aria-pressed="false" data-filter="hospedaje" type="button">Hospedaje</button>
+          <button aria-pressed="false" data-filter="excursion" type="button">Excursión</button>
+        </div>
+        <p class="sr-only" id="filter-status" role="status"></p>
+        <div class="cards">
+          <article class="experience" data-type="hospedaje">
+            <img 
+            alt="Ilustracion de un hospedaje tropical junto al mar" loading="lazy" 
+            src="assets/img/hotel.png">
+            <div class="card-body">
+              <p class="eyebrow">MAGDALENA · HOSPEDAJE</p>
+              <h3>Santa Marta</h3>
+              <p>Disfruta del mar, las playas y la tranquilidad de la costa colombiana.</p>
+              <p class="price"><strong>$120.000</strong> COP / habitación / noche</p>
+              <button class="button" data-trip="santa-marta" type="button">Elegir viaje →</button>
+            </div>
+          </article>
+          <article class="experience" data-type="excursion">
+            <img alt="Ilustración de la costa, selva y montañas del Tayrona" loading="lazy" 
+            src="assets/img/tayrona.png">
+            <div class="card-body">
+              <p class="eyebrow">MAGDALENA · EXCURSIÓN</p>
+              <h3>Parque Tayrona</h3>
+              <p>Descubre senderos naturales, playas y paisajes entre la selva y el mar.</p>
+              <p class="price"><strong>$85.000</strong> COP / persona</p>
+              <button class="button" data-trip="tayrona" type="button">Elegir viaje →</button>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <section class="wrap section split" id="preguntas">
         <div>

@@ -142,6 +142,32 @@ nav a:hover { color: var(--accent); }
         black 48%
     );
 }
+/* Catálogo */
+.section, .contact { padding-block: clamp(44px, 6vw, 76px); }
+.section h2, .contact h2 { margin: 10px 0 14px; }
+.lead, .card-body > p:not(.eyebrow), .tiny { color: var(--muted); }
+.filters button:hover, .cancel-trip:hover { background: var(--soft); }
+.filters button[aria-pressed=true] { background: var(--ink); color: white; }
+.cards, .split, .faq { display: grid; gap: 24px; }
+.experience, .panel, .agenda, .faq details {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
+}
+.experience { overflow: hidden; }
+.experience > img { aspect-ratio: 16/10; object-fit: cover; }
+.card-body {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+}
+.card-body h3 { font: 400 2rem/1.15 Georgia, serif; }
+.price {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: .8rem;
+}
+.price strong { color: var(--ink); font-size: 1.55rem; }
 
 /* Preguntas frecuentes nativas y pie de página */
 .faq { gap: 12px; }
