@@ -89,27 +89,34 @@
               <option value="santa-marta">Santa Marta · Hospedaje</option>
               <option value="tayrona">Parque Tayrona · Excursión</option>
             </select>
-            
+            <small class="error" id="trip-error"></small>
             <div class="form-row">
               <div><label for="date">Fecha de viaje</label>
-                <input aria-describedby="date-error" id="date" required type="date">
+                <input aria-describedby="date-error" id="date" required type="date"><small class="error" id="date-error"></small>
               </div>
               <div><label for="people">Viajeros</label>
-                <input aria-describedby="people-error" id="people" max="20" min="1" required step="1" type="number" value="1">
+                <input aria-describedby="people-error" id="people" max="20" min="1" required step="1" type="number" value="1"><small class="error" id="people-error"></small>
               </div>
             </div>
             <div hidden id="night-field">
               <label for="nights">Noches de hospedaje</label>
-              <input aria-describedby="nights-error" id="nights" max="30" min="1" required step="1" type="number" value="1">
+              <input aria-describedby="nights-error" id="nights" max="30" min="1" required step="1" type="number" value="1"><small class="error" id="nights-error"></small>
             </div>
             <label for="name">Nombre completo</label>
-            <input aria-describedby="name-error" autocomplete="name" id="name" maxlength="80" minlength="2" required>
+            <input aria-describedby="name-error" autocomplete="name" id="name" maxlength="80" minlength="2" required><small class="error" id="name-error"></small>
             <label for="email">Correo electrónico</label>
-            <input aria-describedby="email-error" autocomplete="email" id="email" maxlength="120" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required type="email">
+            <input aria-describedby="email-error" autocomplete="email" id="email" maxlength="120" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required type="email"><small class="error" id="email-error"></small>
+            <p class="tiny">Tu agenda se guarda en este navegador. No confirma cupos ni realiza pagos. Los datos de contacto no se guardan ni se envían.</p>
             <button class="button" type="submit">Agendar viaje</button>
             <p id="booking-status" role="status"></p>
           </form>
-          
+          <div class="agenda" id="agenda">
+            <p class="eyebrow">TU ITINERARIO PERSONAL</p>
+            <h3>Mis viajes</h3>
+            <p id="agenda-empty">Aún no tienes viajes agendados.</p>
+            <div id="agenda-list"></div>
+            <p class="tiny" id="agenda-status" role="status"></p>
+          </div>
         </div>
       </section>
       <section class="wrap section split" id="preguntas">
