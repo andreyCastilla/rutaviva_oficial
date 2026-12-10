@@ -69,7 +69,49 @@
           </article>
         </div>
       </section>
-
+      <section class="contact" id="reserva">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">RESERVA TU VIAJE</p>
+            <h2>El destino lo eliges tú.</h2>
+            <p>Completa tus datos de contacto, selecciona la fecha de viaje y el número de viajeros. Consulta el total y agenda tu viaje.</p>
+            <div class="booking-summary">
+              <strong id="selected-trip">Selecciona un viaje</strong>
+              <span id="price-breakdown">Elige un destino para ver el precio.</span>
+              <strong aria-live="polite" id="total">—</strong>
+            </div>
+          </div>
+          <form class="panel" id="booking" novalidate>
+            <h3>Agenda tu viaje</h3>
+            <label for="trip">Destino</label>
+            <select aria-describedby="trip-error" id="trip" required>
+              <option value="">Selecciona un destino</option>
+              <option value="santa-marta">Santa Marta · Hospedaje</option>
+              <option value="tayrona">Parque Tayrona · Excursión</option>
+            </select>
+            
+            <div class="form-row">
+              <div><label for="date">Fecha de viaje</label>
+                <input aria-describedby="date-error" id="date" required type="date">
+              </div>
+              <div><label for="people">Viajeros</label>
+                <input aria-describedby="people-error" id="people" max="20" min="1" required step="1" type="number" value="1">
+              </div>
+            </div>
+            <div hidden id="night-field">
+              <label for="nights">Noches de hospedaje</label>
+              <input aria-describedby="nights-error" id="nights" max="30" min="1" required step="1" type="number" value="1">
+            </div>
+            <label for="name">Nombre completo</label>
+            <input aria-describedby="name-error" autocomplete="name" id="name" maxlength="80" minlength="2" required>
+            <label for="email">Correo electrónico</label>
+            <input aria-describedby="email-error" autocomplete="email" id="email" maxlength="120" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required type="email">
+            <button class="button" type="submit">Agendar viaje</button>
+            <p id="booking-status" role="status"></p>
+          </form>
+          
+        </div>
+      </section>
       <section class="wrap section split" id="preguntas">
         <div>
           <p class="eyebrow">TE ACOMPAÑAMOS</p>

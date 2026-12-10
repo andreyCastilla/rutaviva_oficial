@@ -27,4 +27,14 @@ for (const button of filters) button.addEventListener('click', () => {
   $('filter-status').textContent = `${count} viajes visibles.`;
 });
 
+// 3. Selección de destino
+for (const button of document.querySelectorAll('[data-trip]')) button.addEventListener('click', () => {
+  trip.value = button.dataset.trip;
+  updatePrice();
+  if (trip.getAttribute('aria-invalid') === 'true') validateField(trip);
+  if (nights.disabled) validateField(nights);
+  $('reserva').scrollIntoView();
+  trip.focus({preventScroll: true});
+});
+
 
